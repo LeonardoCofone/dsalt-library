@@ -62,7 +62,7 @@ A(i) = W(i) ∪ L(i)
   Landmarks are selected once per sequence and head, with the standardization and
   the top-k over the whole sequence. A query only attends to landmarks before its
   window, but which earlier tokens become landmarks depends on later tokens, so the
-  selection is not causal in the strict sense; autoregressive generation needs a
+  selection is not causal in the strict sense. With packed sequences (several sequences in one call, separated by `cu_seqlens`) the standardization statistics are those of the whole packed batch, so the landmarks of one sequence also depend on the others; the paper trained this way and evaluated one sequence at a time. Autoregressive generation needs a
   selection computed on the prefix.
 
 Both predictors, `win_gate` and the per-head `α`, are **trained**.

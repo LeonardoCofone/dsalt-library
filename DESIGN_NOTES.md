@@ -53,7 +53,7 @@ elementwise `max` of the two log-biases.
 
 The selection standardizes the scores over the whole sequence and takes the top-k
 over all positions, so it is not causal in the strict sense: a query attends only to
-earlier tokens, but which earlier tokens are landmarks depends on later ones.
+earlier tokens, but which earlier tokens are landmarks depends on later ones. With packed sequences (several sequences in one call, separated by `cu_seqlens`) the standardization statistics are those of the whole packed batch, so the landmarks of one sequence also depend on the others; the paper trained this way and evaluated one sequence at a time.
 
 ---
 
